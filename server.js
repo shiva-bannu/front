@@ -52,6 +52,8 @@ app.post('/generate-quiz', async (req, res) => {
 
     let result = response.data.candidates?.[0]?.content?.parts?.[0]?.text || "";
     result = result.replace(/```json|```/g, "").trim();
+    console.log("Gemini raw response:\n", result);
+
 
     try {
       const parsed = JSON.parse(result);
